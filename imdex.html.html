@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sorwar Jaman | Graphic & UI/UX Designer</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Inter", sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #080b16;
+      color: #ffffff;
+      overflow-x: hidden;
+    }
+
+    /* Loading Screen */
+    .loader {
+      position: fixed;
+      inset: 0;
+      background: #080b16;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+
+    .loader.hide {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .loader-circle {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      border: 4px solid rgba(255,255,255,0.1);
+      border-top-color: #6c63ff;
+      border-right-color: #00e0ff;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(45px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: auto;
+    }
+
+    /* Header */
+    header {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+      background: rgba(8, 11, 22, 0.78);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    nav {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .logo span {
+      color: #6c63ff;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 32px;
+    }
+
+    nav ul li a {
+      font-size: 15px;
+      color: #cbd5e1;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #6c63ff;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      padding-top: 90px;
+      background:
+        radial-gradient(circle at top left, rgba(108, 99, 255, 0.28), transparent 34%),
+        radial-gradient(circle at bottom right, rgba(0, 224, 255, 0.16), transparent 35%);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #6c63ff, #00e0ff);
+      filter: blur(130px);
+      opacity: 0.25;
+      right: -120px;
+      top: 130px;
+    }
+
+    .hero-content {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      align-items: center;
+      gap: 60px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .badge {
+      display: inline-flex;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #cbd5e1;
+      margin-bottom: 22px;
+      font-size: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 7vw, 78px);
+      line-height: 1.04;
+      letter-spacing: -3px;
+      margin-bottom: 22px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, #6c63ff, #00e0ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      max-width: 640px;
+      color: #cbd5e1;
+      font-size: 18px;
+      line-height: 1.8;
+      margin-bottom: 34px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 24px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      transition: 0.3s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #6c63ff, #00e0ff);
+      color: #fff;
+      box-shadow: 0 14px 40px rgba(108, 99, 255, 0.28);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 50px rgba(0, 224, 255, 0.3);
+    }
+
+    .btn-outline {
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.11);
+      transform: translateY(-4px);
+    }
+
+    .profile-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 32px;
+      padding: 26px;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 25px 80px rgba(0, 0, 0, 0.35);
+    }
+
+    .profile-box {
+      height: 420px;
+      border-radius: 24px;
+      background:
+        linear-gradient(145deg, rgba(108, 99, 255, 0.28), rgba(0, 224, 255, 0.15)),
+        url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=80");
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: end;
+      padding: 22px;
+    }
+
+    .profile-info {
+      width: 100%;
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(8, 11, 22, 0.72);
+      backdrop-filter: blur(14px);
+    }
+
+    .profile-info h3 {
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+
+    .profile-info p {
+      font-size: 14px;
+      margin: 0;
+      color: #cbd5e1;
+    }
+
+    /* Common Section */
+    section {
+      padding: 100px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 54px;
+    }
+
+    .section-title span {
+      color: #6c63ff;
+      font-weight: 700;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .section-title h2 {
+      font-size: clamp(32px, 5vw, 48px);
+      margin-top: 12px;
+      letter-spacing: -1.5px;
+    }
+
+    .section-title p {
+      color: #94a3b8;
+      margin-top: 14px;
+      font-size: 16px;
+    }
+
+    /* Services */
+    .services-grid,
+    .work-grid,
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .service-card,
+    .work-card,
+    .skill-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 24px;
+      padding: 28px;
+      transition: 0.35s ease;
+    }
+
+    .service-card:hover,
+    .work-card:hover,
+    .skill-card:hover {
+      transform: translateY(-10px) scale(1.03);
+      border-color: rgba(108, 99, 255, 0.8);
+      background: rgba(255, 255, 255, 0.12);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    }
+
+    .work-card:hover .work-img {
+      transform: scale(1.05);
+    }
+
+    .work-img {
+      transition: 0.4s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px) scale(1.05);
+    }
+
+    nav ul li a {
+      position: relative;
+    }
+
+    nav ul li a::after {
+      content: "";
+      position: absolute;
+      width: 0%;
+      height: 2px;
+      bottom: -4px;
+      left: 0;
+      background: #6c63ff;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover::after {
+      width: 100%;
+    }
+
+    .icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #6c63ff, #00e0ff);
+      margin-bottom: 22px;
+      font-size: 24px;
+    }
+
+    .service-card h3,
+    .work-card h3,
+    .skill-card h3 {
+      font-size: 21px;
+      margin-bottom: 12px;
+    }
+
+    .service-card p,
+    .work-card p,
+    .skill-card p {
+      color: #94a3b8;
+      line-height: 1.7;
+      font-size: 15px;
+    }
+
+    .skill-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .skill-head h3 {
+      margin-bottom: 0;
+    }
+
+    .skill-percent {
+      color: #00e0ff;
+      font-weight: 800;
+      font-size: 18px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.1);
+      margin: 14px 0 16px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #6c63ff, #00e0ff);
+    }
+
+    /* Work */
+    .work-card {
+      padding: 16px;
+    }
+
+    .work-img {
+      height: 230px;
+      border-radius: 18px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 800;
+      color: rgba(255, 255, 255, 0.85);
+      background: linear-gradient(135deg, #6c63ff, #111827);
+    }
+
+    .work-card h3,
+    .work-card p {
+      padding: 0 10px;
+    }
+
+    .tag {
+      display: inline-block;
+      margin: 12px 10px 10px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.08);
+      font-size: 13px;
+    }
+
+    /* About */
+    .about-content {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .about-img {
+      min-height: 420px;
+      border-radius: 30px;
+      background:
+        linear-gradient(rgba(108, 99, 255, 0.15), rgba(0, 224, 255, 0.12)),
+        url("https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=900&q=80");
+      background-size: cover;
+      background-position: center;
+    }
+
+    .about-text h2 {
+      font-size: 42px;
+      margin-bottom: 20px;
+      letter-spacing: -1px;
+    }
+
+    .about-text p {
+      color: #cbd5e1;
+      line-height: 1.85;
+      margin-bottom: 18px;
+      font-size: 16px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .stat-box {
+      padding: 20px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      text-align: center;
+    }
+
+    .stat-box h3 {
+      font-size: 30px;
+      color: #00e0ff;
+      margin-bottom: 6px;
+    }
+
+    .stat-box p {
+      font-size: 13px;
+      margin: 0;
+      color: #94a3b8;
+    }
+
+    /* Contact */
+    .contact-box {
+      max-width: 840px;
+      margin: auto;
+      text-align: center;
+      padding: 56px 32px;
+      border-radius: 32px;
+      background:
+        linear-gradient(135deg, rgba(108, 99, 255, 0.18), rgba(0, 224, 255, 0.08)),
+        rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .contact-box h2 {
+      font-size: clamp(32px, 5vw, 52px);
+      margin-bottom: 16px;
+    }
+
+    .contact-box p {
+      color: #cbd5e1;
+      line-height: 1.8;
+      margin-bottom: 30px;
+    }
+
+    /* WhatsApp Floating Button */
+    .whatsapp-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: #25D366;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 28px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      z-index: 999;
+      transition: 0.4s ease;
+      animation: pulse 2s infinite;
+    }
+
+    .whatsapp-btn:hover {
+      transform: scale(1.2) translateY(-5px);
+      box-shadow: 0 20px 45px rgba(0,0,0,0.5);
+      background: #1ebe5d;
+    }
+
+    /* Pulse animation */
+    @keyframes pulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.6);
+      }
+      70% {
+        box-shadow: 0 0 0 20px rgba(37, 211, 102, 0);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+      }
+    }
+
+    .whatsapp-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+    }
+
+    footer {
+      padding: 30px 0;
+      text-align: center;
+      color: #94a3b8;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      nav ul {
+        display: none;
+      }
+
+      .hero-content,
+      .about-content {
+        grid-template-columns: 1fr;
+      }
+
+      .services-grid,
+      .work-grid,
+      .skills-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .hero {
+        padding: 130px 0 70px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .services-grid,
+      .work-grid,
+      .skills-grid,
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        letter-spacing: -1.5px;
+      }
+
+      .profile-box,
+      .about-img {
+        min-height: 320px;
+        height: 320px;
+      }
+
+      section {
+        padding: 72px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="loader">
+    <div class="loader-circle"></div>
+  </div>
+
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#home" class="logo">SORWAR<span>.</span></a>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="container hero-content">
+        <div class="hero-text">
+          <div class="badge">Available for freelance projects</div>
+          <h1>Hi, I'm <span class="gradient-text">Sorwar Jaman</span></h1>
+          <p>
+            Graphic & UI/UX Designer crafting modern brand identities, clean interfaces,
+            and meaningful digital experiences for businesses and startups.
+          </p>
+          <div class="hero-buttons">
+            <a href="#work" class="btn btn-primary">View My Work</a>
+            <a href="#contact" class="btn btn-outline">Hire Me</a>
+          </div>
+        </div>
+
+        <div class="profile-card">
+          <div class="profile-box">
+            <div class="profile-info">
+              <h3>Creative Designer</h3>
+              <p>Branding • UI/UX • Social Media Design</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="reveal">
+      <div class="container">
+        <div class="section-title">
+          <span>What I Do</span>
+          <h2>Creative Services</h2>
+          <p>I help brands look professional and communicate clearly.</p>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-card">
+            <div class="icon">✦</div>
+            <h3>Brand Identity</h3>
+            <p>Logo design, color palette, typography and visual style for a strong brand presence.</p>
+          </div>
+
+          <div class="service-card">
+            <div class="icon">◈</div>
+            <h3>UI/UX Design</h3>
+            <p>Clean, modern and user-friendly app or website interface design using Figma.</p>
+          </div>
+
+          <div class="service-card">
+            <div class="icon">⬡</div>
+            <h3>Social Media Design</h3>
+            <p>Professional posters, banners and promotional graphics for digital marketing.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="reveal">
+      <div class="container">
+        <div class="section-title">
+          <span>Behance Portfolio</span>
+          <h2>Selected Projects</h2>
+          <p>Some featured works from my Behance portfolio.</p>
+        </div>
+
+        <div class="work-grid">
+          <div class="work-card">
+            <div class="work-img">UI/UX</div>
+            <span class="tag">Mobile App Design</span>
+            <h3>Healthy Fawakih Mobile App</h3>
+            <p>Mobile app UI/UX design project focused on grocery and food shopping experience.</p>
+            <a href="https://www.behance.net/gallery/241065783/Healthy-Fawakih-Mobile-App" target="_blank" class="btn btn-outline" style="margin: 16px 10px 10px;">View on Behance</a>
+          </div>
+
+          <div class="work-card">
+            <div class="work-img">WEB</div>
+            <span class="tag">Website Design</span>
+            <h3>Healthy Fawakih Organic Food Shop Website</h3>
+            <p>Modern organic food shop website design with clean UI, brand identity and landing page structure.</p>
+            <a href="https://www.behance.net/gallery/238662577/Healthy-Fawakih-Organic-Food-Shop-Website-Design" target="_blank" class="btn btn-outline" style="margin: 16px 10px 10px;">View on Behance</a>
+          </div>
+
+          <div class="work-card">
+            <div class="work-img">POST</div>
+            <span class="tag">Social Media Design</span>
+            <h3>Perfume Social Media Post Design</h3>
+            <p>Premium perfume advertising post design for social media branding and visual promotion.</p>
+            <a href="https://www.behance.net/gallery/239136451/Perfume-Social-Media-Post-Design" target="_blank" class="btn btn-outline" style="margin: 16px 10px 10px;">View on Behance</a>
+          </div>
+
+          <div class="work-card">
+            <div class="work-img">FOOD</div>
+            <span class="tag">Social Media Design</span>
+            <h3>Yummy Biriyani Social Media Post</h3>
+            <p>Food promotional post design for Instagram, Facebook and digital marketing campaign.</p>
+            <a href="https://www.behance.net/gallery/239123293/Yummy-Biriyani-Social-Media-Post-Design" target="_blank" class="btn btn-outline" style="margin: 16px 10px 10px;">View on Behance</a>
+          </div>
+
+          <div class="work-card">
+            <div class="work-img">POST</div>
+            <span class="tag">Poster Design</span>
+            <h3>Tea Social Media Poster Design</h3>
+            <p>Creative tea brand poster design for social media engagement and product promotion.</p>
+            <a href="https://www.behance.net/gallery/238964411/Tea-Social-Media-Poster-Design" target="_blank" class="btn btn-outline" style="margin: 16px 10px 10px;">View on Behance</a>
+          </div>
+
+          <div class="work-card">
+            <div class="work-img">SEA</div>
+            <span class="tag">Poster Design</span>
+            <h3>Sea Food Social Media Poster</h3>
+            <p>Modern seafood poster design with bold layout, product focus and promotional styling.</p>
+            <a href="https://www.behance.net/gallery/238954833/Sea-Food-Social-Media-Poster-Design" target="_blank" class="btn btn-outline" style="margin: 16px 10px 10px;">View on Behance</a>
+          </div>
+        </div>
+
+        <div style="text-align:center; margin-top: 42px;">
+          <a href="https://www.behance.net/sorwar41" target="_blank" class="btn btn-primary">Explore Full Behance Portfolio</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="reveal">
+      <div class="container about-content">
+        <div class="about-img"></div>
+        <div class="about-text">
+          <h2>About <span class="gradient-text">Me</span></h2>
+          <p>
+            আমি একজন প্যাশনেট Graphic & UI/UX Designer। আমি বিশ্বাস করি একটি ভালো ডিজাইন শুধু দেখতে সুন্দর হলেই হয় না,
+            সেটি ব্যবহারকারীর সমস্যার সমাধানও করে।
+          </p>
+          <p>
+            I use Figma, Adobe Illustrator and Photoshop to transform ideas into professional,
+            modern and meaningful visual experiences.
+          </p>
+
+          <div class="stats">
+            <div class="stat-box">
+              <h3>2+</h3>
+              <p>Years Learning</p>
+            </div>
+            <div class="stat-box">
+              <h3>30+</h3>
+              <p>Design Projects</p>
+            </div>
+            <div class="stat-box">
+              <h3>3</h3>
+              <p>Main Tools</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="education" class="reveal">
+      <div class="container">
+        <div class="section-title">
+          <span>Education</span>
+          <h2>My Education</h2>
+          <p>My learning background and certifications.</p>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-card">
+            <div class="icon">📖</div>
+            <h3>Hifz</h3>
+            <p>Completed Hifz education with strong dedication, discipline and focus.</p>
+          </div>
+
+          <div class="service-card">
+            <div class="icon">💻</div>
+            <h3>Level 5 - Computer</h3>
+            <p>Bangladesh Technical Education Board qualification in Computer.</p>
+          </div>
+
+          <div class="service-card">
+            <div class="icon">🎓</div>
+            <h3>Graphic Design Certification</h3>
+            <p>Completed Professional Graphic Design course from Creative IT Institute (2023 - 2024).</p>
+            <a href="certificate.pdf" target="_blank" class="btn btn-outline" style="margin-top:10px; display:inline-block;">View Certificate</a>
+            <button onclick="openModal()" class="btn btn-primary" style="margin-top:10px;">Preview</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="reveal">
+      <div class="container">
+        <div class="section-title">
+          <span>Skills</span>
+          <h2>Tools & Expertise</h2>
+          <p>Software and design skills I use for my creative work.</p>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-card">
+            <div class="skill-head">
+              <h3>Adobe Photoshop</h3>
+              <span class="skill-percent">90%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 90%;"></div>
+            </div>
+            <p>Image editing, poster design, social media graphics and manipulation.</p>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-head">
+              <h3>Adobe Illustrator</h3>
+              <span class="skill-percent">100%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 100%;"></div>
+            </div>
+            <p>Logo, vector graphics, branding and print-ready design.</p>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-head">
+              <h3>Figma</h3>
+              <span class="skill-percent">80%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 80%;"></div>
+            </div>
+            <p>Website UI, mobile app UI, wireframe, prototype and UX case study.</p>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-head">
+              <h3>Adobe XD</h3>
+              <span class="skill-percent">75%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 75%;"></div>
+            </div>
+            <p>UI/UX design, wireframing and interactive prototyping.</p>
+          </div>
+        </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 90%;"></div>
+            </div>
+            <p>Image editing, poster design, social media graphics and manipulation.</p>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-head">
+              <h3>Adobe Illustrator</h3>
+              <span class="skill-percent">100%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 100%;"></div>
+            </div>
+            <p>Logo, vector graphics, branding and print-ready design.</p>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-head">
+              <h3>Figma</h3>
+              <span class="skill-percent">80%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 80%;"></div>
+            </div>
+            <p>Website UI, mobile app UI, wireframe, prototype and UX case study.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="reveal">
+      <div class="container">
+        <div class="contact-box">
+          <h2>Let's Work Together</h2>
+          <p>
+            আপনার পরবর্তী logo, brand identity, website UI অথবা social media design project নিয়ে আলোচনা করতে চাইলে আমাকে message করুন।
+          </p>
+          <div class="hero-buttons" style="justify-content: center;">
+            <a href="mailto:ms1603743@gmail.com" class="btn btn-primary">Email Me</a>
+            <a href="tel:01845415540" class="btn btn-outline">Call: 01845415540</a>
+            <a href="https://www.behance.net/sorwar41" target="_blank" class="btn btn-outline">Behance</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Sorwar Jaman. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Button -->
+  <a href="https://wa.me/8801845415540?text=Hi%20Sorwar,%20Ami%20apnar%20portfolio%20website%20dekhechi.%20I%20want%20to%20discuss%20a%20design%20project%20with%20you." target="_blank" class="whatsapp-btn">
+    💬
+  </a>
+
+  <script>
+    // Loading screen
+    window.addEventListener('load', () => {
+      const loader = document.querySelector('.loader');
+      loader.classList.add('hide');
+    });
+
+    // Scroll reveal animation
+    const revealElements = document.querySelectorAll('.reveal');
+
+    function revealOnScroll() {
+      revealElements.forEach(element => {
+        const windowHeight = window.innerHeight;
+        const elementTop = element.getBoundingClientRect().top;
+        const revealPoint = 120;
+
+        if (elementTop < windowHeight - revealPoint) {
+          element.classList.add('active');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', revealOnScroll);
+    revealOnScroll();
+
+    // Animate skill percentages on load
+    const percents = document.querySelectorAll('.skill-percent');
+    percents.forEach(el => {
+      const target = parseInt(el.textContent);
+      let count = 0;
+      const interval = setInterval(() => {
+        if (count >= target) {
+          clearInterval(interval);
+        } else {
+          count++;
+          el.textContent = count + '%';
+        }
+      }, 15);
+    });
+
+    // Animate progress bars
+    const fills = document.querySelectorAll('.progress-fill');
+    fills.forEach(fill => {
+      const width = fill.style.width;
+      fill.style.width = '0%';
+      setTimeout(() => {
+        fill.style.transition = 'width 1.5s ease';
+        fill.style.width = width;
+      }, 200);
+    });
+  </script>
+
+  <!-- Certificate Modal -->
+  <div id="certModal" style="position:fixed; inset:0; background:rgba(0,0,0,0.8); display:none; align-items:center; justify-content:center; z-index:9999;">
+    <div style="width:90%; max-width:900px; background:#111; padding:20px; border-radius:12px; position:relative;">
+      <span onclick="closeModal()" style="position:absolute; top:10px; right:15px; cursor:pointer; font-size:24px;">✕</span>
+      <iframe src="certificate.pdf" width="100%" height="500px" style="border:none;"></iframe>
+    </div>
+  </div>
+
+  <script>
+    function openModal() {
+      document.getElementById('certModal').style.display = 'flex';
+    }
+
+    function closeModal() {
+      document.getElementById('certModal').style.display = 'none';
+    }
+  </script>
+
+</body>
+</html>
